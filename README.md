@@ -1,12 +1,14 @@
 # AveFold Developer Profile Card
 
+**[Open the live profile card on GitHub Pages](https://manojkumargudge.github.io/avefold-profile-card/)**
+
 A responsive, single-file portfolio for [Manojkumar M Hegde](https://github.com/manojkumargudge), a software engineer working in AI and backend development. Open [index.html](index.html) in a browser to use the complete application. No build step or runtime packages are required.
 
 ## Project overview and assignment objectives
 
 The AveFold practical assignment was to present a developer’s identity, role, technical skills and GitHub profile in a compact card that works on small and large screens. Later phases added theme preferences and an expandable project showcase. The final review covered keyboard access, browser compatibility and local page-load performance.
 
-[Local setup](#local-setup-and-usage) · [Run tests](#playwright-installation-and-test-execution) · [Browser results](#cross-browser-testing-results) · [Lighthouse](#local-lighthouse-results) · [Development log](#codex-development-log)
+[Local setup](#local-setup-and-usage) · [Run tests](#playwright-installation-and-test-execution) · [Browser results](#cross-browser-testing-results) · [Production audit](#production-lighthouse-results) · [Local audit](#local-lighthouse-results) · [Development log](#codex-development-log)
 
 ## Features and requirement coverage
 
@@ -91,7 +93,7 @@ npm test -- --project=webkit
 
 ## Cross-browser testing results
 
-The final run after the metadata and favicon changes completed in **42.7 seconds**.
+The pre-release local run completed in **43.0 seconds**.
 
 | Headless engine | Passed | Failed | Skipped |
 | --- | ---: | ---: | ---: |
@@ -101,6 +103,25 @@ The final run after the metadata and favicon changes completed in **42.7 seconds
 | **Total** | **39** | **0** | **0** |
 
 Each engine ran the same 13 cases. They cover profile content, skills, link destinations, both first-visit color schemes, theme switching and refresh, blocked storage, repeated disclosure, ARIA states, focus recovery, reduced motion and layouts at **320, 390, 768, 1024 and 1440 CSS pixels**. No browser console errors or uncaught exceptions were recorded in the final suite.
+
+## Production Lighthouse results
+
+For release verification, a temporary copy of the Playwright suite loaded the live URL directly with local request interception removed. All 39 tests passed in 54.2 seconds across Chromium, Firefox and WebKit, with zero failures or skips. Separate HTTP checks of the profile and three project links all returned 200.
+
+Lighthouse 13.9.1 audited the [public HTTPS page](https://manojkumargudge.github.io/avefold-profile-card/) in headless Chromium. The page returned HTTP 200 and matched the committed HTML byte for byte. Each column represents one lab run against GitHub Pages. These measurements do not describe real-user traffic.
+
+| Measurement | Desktop | Simulated mobile |
+| --- | ---: | ---: |
+| Performance | 100/100 | 100/100 |
+| Accessibility | 100/100 | 100/100 |
+| Best Practices | 100/100 | 100/100 |
+| SEO | 100/100 | 100/100 |
+| Largest Contentful Paint | 484 ms | 1,042 ms |
+| Cumulative Layout Shift | 0 | 0 |
+| Total Blocking Time | 0 ms | 0 ms |
+| HTML resource size | 14,565 B | 14,565 B |
+| Total transferred | 5,220 B | 5,217 B |
+| Network requests | 1 | 1 |
 
 ## Local Lighthouse results
 
