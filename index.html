@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manojkumar M Hegde | Software Engineer</title>
+  <meta name="description" content="Explore Manojkumar M Hegde's AI and backend engineering projects in real-time fraud detection, medical imaging, and inventory management.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308685f'/%3E%3Cpath d='M6 24V8L16 20 26 8V24' stroke='white' stroke-width='3' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <script>
+    // Set the theme before loading styles so the first paint uses the right colors.
+    const themeKey = 'avefold-profile-theme';
+    let savedTheme;
+    try {
+      savedTheme = localStorage.getItem(themeKey);
+    } catch {
+      // Storage may be blocked by browser privacy settings.
+    }
+    const initialDark = savedTheme === 'dark' ||
+      (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', initialDark);
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #eef4f2;
+      --card: #fff;
+      --ink: #132d30;
+      --muted: #506467;
+      --line: #dce8e5;
+      --avatar: #ccf4e8;
+      --accent: #075b55;
+      --badge: #eff9f6;
+      --focus: #08786e;
+      --action: #08685f;
+      --label: #fff;
+      --edge: #cde6df;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --page: #0b1517;
+      --card: #142426;
+      --ink: #f0faf8;
+      --muted: #b7ccca;
+      --line: #304547;
+      --avatar: #124842;
+      --accent: #98f4dc;
+      --badge: #193633;
+      --focus: #75e7ce;
+      --action: #73dfc9;
+      --label: #092e2b;
+      --edge: #2b514e;
+    }
+    .theme-toggle {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid #ffffff45;
+      box-shadow: 0 3px 12px #06252126;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .sun, .dark .moon { display: none; }
+    .dark .sun { display: block; }
+    @media (hover: hover) {
+      .profile > a:hover { box-shadow: 0 6px 16px #08786e38; }
+      .theme-toggle:hover { color: var(--accent); background: var(--badge); }
+    }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(8px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      main { animation: arrive 320ms ease-out; }
+      @media (hover: hover) {
+        .profile > a:hover, .theme-toggle:hover { transform: translateY(-2px); }
+      }
+      body, main, .avatar, p, h2, li, a, button {
+        transition: background-color 220ms, color 220ms, border-color 220ms,
+                    transform 180ms, box-shadow 180ms;
+      }
+    }
+    [hidden] { display: none !important; }
+    .visually-hidden {
+      margin: 0;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    main {
+      position: relative;
+      width: min(100%, 30rem);
+      min-width: 0;
+      overflow: hidden;
+      text-align: center;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 0 0 1px var(--line), 0 24px 64px -20px #062b3033, 0 4px 12px #062b3008;
+    }
+    .cover {
+      display: block;
+      width: 100%;
+      height: clamp(108px, 28vw, 136px);
+      background: linear-gradient(115deg, #073b40, #0d8075);
+    }
+    .profile { padding: 0 clamp(14px, 5vw, 36px) clamp(22px, 6vw, 36px); }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(92px, 24vw, 112px);
+      box-shadow: 0 4px 14px #062e3221, inset 0 0 0 1px var(--edge);
+      aspect-ratio: 1;
+      margin: clamp(-56px, -12vw, -46px) auto 20px;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: var(--avatar);
+      color: var(--accent);
+      font: 700 clamp(2rem, 8vw, 2.375rem)/1 "Segoe UI", system-ui, sans-serif;
+      letter-spacing: -.04em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.375rem, 6.6vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+    }
+    p { text-wrap: balance; margin: 10px 0 0; font-size: .9375rem; color: var(--muted); }
+    .profile > h2 {
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .profile > h2::before, .profile > h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px clamp(9px, 3vw, 15px);
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      background: var(--badge);
+      color: var(--accent);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .profile > a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      background: var(--action);
+      color: var(--label);
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    @media (max-width: 355px) {
+      ul { gap: 5px; }
+      li { padding-inline: 6px; gap: 4px; }
+      li svg { width: 15px; }
+    }
+    @media (max-width: 440px) {
+      .separator { display: none; }
+      .specialty { display: block; }
+    }
+    .projects-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--accent);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .projects-toggle:hover { background: var(--badge); }
+    .projects-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .projects-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    #projects { display: grid; grid-template-rows: 0fr; text-align: left; }
+    #projects:not([inert]) { grid-template-rows: 1fr; }
+    .project-list { min-height: 0; overflow: hidden; }
+    article { padding: 20px 4px 0; }
+    article + article { margin-top: 16px; border-top: 1px solid var(--line); }
+    article h3 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
+    article p { margin-top: 6px; text-wrap: initial; }
+    article a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .9375rem;
+      text-underline-offset: 4px;
+    }
+    article a:hover { text-decoration-thickness: 2px; }
+    article a:focus-visible { outline-offset: -3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      #projects { transition: grid-template-rows 280ms ease; }
+      /* Reveal the whole panel if Tab arrives during expansion. */
+      #projects:focus-within { transition: none; }
+      .projects-toggle svg { transition: transform 280ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="name">
+    <svg class="cover" viewBox="0 0 464 136" preserveAspectRatio="none"
+         fill="none" stroke="#b5fff2" stroke-opacity=".27" aria-hidden="true"></svg>
+    <button class="theme-toggle" hidden type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </g>
+      </svg>
+    </button>
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">MH</div>
+      <h1 id="name">Manojkumar M Hegde</h1>
+      <p>Software Engineer <span class="separator" aria-hidden="true">|</span> <span class="specialty">AI &amp; Backend Developer</span></p>
+      <h2>Technical skills</h2>
+      <ul role="list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path id="snake" fill-rule="evenodd" d="M6 7V4Q6 1 12 1T18 4V8Q18 11.5 15 11.5H9Q5 11.5 5 16H4Q1 16 1 12T4 8H12V7ZM9 3a1.1 1.1 0 1 0 0 2.2A1.1 1.1 0 0 0 9 3"/>
+            <use href="#snake" transform="rotate(180 12 12)"/>
+          </svg>
+          Python
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm1 3-7 10h5l-1 6 8-11h-6Z"/>
+          </svg>
+          FastAPI
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <circle cx="12" cy="12" r="2"/>
+            <ellipse id="orbit" cx="12" cy="12" rx="11" ry="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <use href="#orbit" transform="rotate(60 12 12)"/>
+            <use href="#orbit" transform="rotate(120 12 12)"/>
+          </svg>
+          React
+        </li>
+      </ul>
+      <a tabindex="0" href="https://github.com/manojkumargudge">
+        <svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5v2.19c0 .22.15.46.55.39A8 8 0 0 0 8 0Z"/>
+        </svg>
+        View GitHub profile
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 13 13 3M4 3h9v9"/>
+        </svg>
+      </a>
+      <button type="button" class="projects-toggle" hidden aria-expanded="false" aria-controls="projects">
+        <span>View Projects</span>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m4 7 5 5 5-5"/>
+        </svg>
+      </button>
+      <section id="projects" aria-labelledby="projects-heading">
+        <div class="project-list">
+          <h2 class="visually-hidden" id="projects-heading">Projects</h2>
+          <article>
+            <h3>Real-Time Fraud Detection Platform</h3>
+            <p>Real-time machine learning pipeline using FastAPI, Kafka, PostgreSQL and Redis.</p>
+            <a tabindex="0" href="https://github.com/manojkumargudge/real-time-fraud-detection-platform"
+               aria-label="View on GitHub: Real-Time Fraud Detection Platform">View on GitHub&nbsp;↗</a>
+          </article>
+          <article>
+            <h3>Medical Imaging AI</h3>
+            <p>Deep learning-based chest X-ray classification using PyTorch, MONAI and DICOM integration.</p>
+            <a tabindex="0" href="https://github.com/manojkumargudge/medical-imaging-ai"
+               aria-label="View on GitHub: Medical Imaging AI">View on GitHub&nbsp;↗</a>
+          </article>
+          <article>
+            <h3>Order &amp; Inventory System</h3>
+            <p>Secure backend system with inventory management, authorization and transactional consistency.</p>
+            <a tabindex="0" href="https://github.com/manojkumargudge/order-inventory-system"
+               aria-label="View on GitHub: Order &amp; Inventory System">View on GitHub&nbsp;↗</a>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const projectsToggle = document.querySelector('.projects-toggle');
+    const projects = document.getElementById('projects');
+    // Leave the projects readable if scripting is disabled.
+    if ('inert' in projects) {
+      projects.setAttribute('inert', '');
+      projectsToggle.hidden = false;
+    }
+    projectsToggle.addEventListener('click', () => {
+      const opening = projects.hasAttribute('inert');
+      if (!opening && projects.contains(document.activeElement)) {
+        projectsToggle.focus();
+      }
+      projects.toggleAttribute('inert', !opening);
+      projectsToggle.setAttribute('aria-expanded', String(opening));
+      projectsToggle.querySelector('span').textContent = opening ? 'Hide Projects' : 'View Projects';
+    });
+
+    const themeToggle = document.querySelector('.theme-toggle');
+    themeToggle.setAttribute('aria-pressed', String(initialDark));
+    themeToggle.hidden = false;
+    themeToggle.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      try {
+        localStorage.setItem(themeKey, dark ? 'dark' : 'light');
+      } catch {
+        // The selected theme still works for this page visit.
+      }
+    });
+
+    // Draw the static wave pattern once. All profile content works without JavaScript.
+    const cover = document.querySelector('.cover');
+    for (let i = 0; i < 26; i++) {
+      const wave = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      wave.setAttribute('d', `M0 ${12 + i * 6} C150 ${-90 + i * 12}, 290 ${240 - i * 7}, 464 ${22 - i * 4}`);
+      cover.append(wave);
+    }
+  </script>
+</body>
+</html>
